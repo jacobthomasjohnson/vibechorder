@@ -1,26 +1,333 @@
 @import "tailwindcss";
 
+/*
+  Monochrome UI theme (OpenAI / Vercel-ish):
+  - Dark greys, soft borders, minimal color.
+  - Accent used for focus + subtle highlights.
+*/
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+
+  --ui-bg: #f6f7f8;
+  --ui-card: #ffffff;
+  --ui-surface: rgba(15, 23, 42, 0.04);
+  --ui-surface-2: rgba(15, 23, 42, 0.065);
+  --ui-surface-hover: rgba(15, 23, 42, 0.09);
+
+  --ui-border: rgba(15, 23, 42, 0.14);
+  --ui-border-strong: rgba(15, 23, 42, 0.22);
+
+  --ui-text: #0b0d12;
+  --ui-muted: #5b6472;
+  --ui-muted-2: #7a8393;
+
+  --ui-accent: #1074a3;
+  --ui-ring: rgba(16, 94, 163, 0.22);
+
+  /* Note/key highlight (kept slightly colorful) */
+  --ui-note: #3b82f6;
+  --ui-note-bg: rgba(59, 130, 246, 0.12);
+
+  --ui-danger: #ef4444;
+  --ui-danger-bg: rgba(239, 68, 68, 0.10);
+  --ui-danger-border: rgba(239, 68, 68, 0.28);
+
+  --ui-btn-primary-bg: #0b0d12;
+  --ui-btn-primary-bg-hover: #141a24;
+  --ui-btn-primary-fg: #ffffff;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-background: var(--ui-bg);
+  --color-foreground: var(--ui-text);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    color-scheme: dark;
+
+    /* Layered charcoal (avoid pure black/white). */
+    --ui-bg: #0b0d12;
+    --ui-card: #0f121a;
+    --ui-surface: rgba(255, 255, 255, 0.06);
+    --ui-surface-2: rgba(255, 255, 255, 0.085);
+    --ui-surface-hover: rgba(255, 255, 255, 0.11);
+
+    --ui-border: rgba(255, 255, 255, 0.12);
+    --ui-border-strong: rgba(255, 255, 255, 0.18);
+
+    --ui-text: #f2f4f8;
+    --ui-muted: #a1a9b7; 
+    --ui-muted-2: #7f8898;
+
+    --ui-accent: #b67fbf;
+    --ui-ring: rgba(16, 92, 163, 0.22);
+
+    --ui-note: #93c5fd;
+    --ui-note-bg: rgba(147, 197, 253, 0.12);
+
+    --ui-danger: #fb7185;
+    --ui-danger-bg: rgba(251, 113, 133, 0.12);
+    --ui-danger-border: rgba(251, 113, 133, 0.30);
+
+    /* Primary in dark: soft light surface (not white). */
+    --ui-btn-primary-bg: rgba(255, 255, 255, 0.14);
+    --ui-btn-primary-bg-hover: rgba(255, 255, 255, 0.18);
+    --ui-btn-primary-fg: #f2f4f8;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--ui-bg);
+  color: var(--ui-text);
+}
+
+/* Reusable UI primitives (keeps components mostly Tailwind-layout, CSS-color). */
+
+.ui-page {
+  background:
+    radial-gradient(300px circle at 30% -10%, rgba(255, 255, 255, 0.06), transparent 22%),
+    radial-gradient(4000px circle at 95% 0%, var(--ui-ring), transparent 18%),
+    radial-gradient(1900px circle at 20% 115%, rgba(255, 255, 255, 0.02), transparent 25%),
+    var(--ui-bg);
+  color: var(--ui-text);
+}
+
+.ui-card {
+  background: var(--ui-card);
+  border: 1px solid var(--ui-border);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.05) inset,
+    0 1px 0 rgba(0, 0, 0, 0.25);
+}
+
+.ui-surface {
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-border);
+}
+
+.ui-surface-2 {
+  background: var(--ui-surface-2);
+  border: 1px solid var(--ui-border);
+}
+
+.ui-muted {
+  color: var(--ui-muted);
+}
+
+.ui-muted-2 {
+  color: var(--ui-muted-2);
+}
+
+.ui-input {
+  background: var(--ui-card);
+  border: 1px solid var(--ui-border);
+  color: var(--ui-text);
+  border-radius: 0.75rem;
+}
+
+.ui-input::placeholder {
+  color: var(--ui-muted-2);
+}
+
+.ui-input:focus {
+  outline: none;
+  border-color: var(--ui-border-strong);
+  box-shadow: 0 0 0 3px var(--ui-ring);
+}
+
+.ui-btn {
+  border-radius: 0.75rem;
+  font-weight: 600;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.ui-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.ui-btn-primary {
+  background: var(--ui-btn-primary-bg);
+  color: var(--ui-btn-primary-fg);
+  border: 1px solid transparent;
+}
+
+.ui-btn-primary:hover {
+  background: var(--ui-btn-primary-bg-hover);
+}
+
+.ui-btn-secondary {
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  border: 1px solid var(--ui-border);
+}
+
+.ui-btn-secondary:hover {
+  background: var(--ui-surface-hover);
+}
+
+.ui-pill {
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-border);
+  color: var(--ui-text);
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.ui-pill:hover {
+  background: var(--ui-surface-hover);
+}
+
+.ui-pill-active {
+  background: var(--ui-btn-primary-bg);
+  color: var(--ui-btn-primary-fg);
+  border: 1px solid var(--ui-border);
+}
+
+.ui-alert-error {
+  background: var(--ui-danger-bg);
+  border: 1px solid var(--ui-danger-border);
+  color: var(--ui-text);
+}
+
+.ui-range {
+  accent-color: var(--ui-accent);
+}
+
+.ui-checkbox {
+  accent-color: var(--ui-accent);
+}
+
+/* Toggle switch + advanced option glow/dim */
+
+.ui-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.ui-switch input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.ui-switch-track {
+  width: 38px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--ui-surface-2);
+  border: 1px solid var(--ui-border);
+  transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+}
+
+.ui-switch-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--ui-card);
+  border: 1px solid var(--ui-border);
+  transform: translateX(0);
+  transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08) inset, 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+.ui-switch input:checked + .ui-switch-track {
+  background: var(--ui-accent);
+  border-color: transparent;
+}
+
+.ui-switch input:checked + .ui-switch-track .ui-switch-thumb {
+  transform: translateX(16px);
+  border-color: transparent;
+}
+
+.ui-switch input:focus-visible + .ui-switch-track {
+  box-shadow: 0 0 0 3px var(--ui-ring);
+}
+
+.ui-switch-disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.ui-switch-disabled .ui-switch-track {
+  transition: none;
+}
+
+.ui-adv-option {
+  transition:
+    opacity 220ms ease,
+    background-color 220ms ease,
+    border-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.ui-adv-option-off {
+  opacity: 0.68;
+}
+
+.ui-adv-option-on {
+  opacity: 1;
+  background: var(--ui-surface-hover);
+  border-color: var(--ui-border-strong);
+  box-shadow: 0 0 0 1px var(--ui-ring);
+}
+
+.ui-spinner {
+  border-color: var(--ui-border);
+  border-top-color: var(--ui-text);
+}
+
+.ui-modal-backdrop {
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.ui-code {
+  background: var(--ui-surface-2);
+  border: 1px solid var(--ui-border);
+  color: var(--ui-text);
+}
+
+/* Piano-specific (keeps it cohesive with the rest of the UI). */
+.piano-viewport {
+  background: var(--ui-surface-2);
+}
+
+.piano-white {
+  background: var(--ui-card);
+  border: 1px solid var(--ui-border);
+}
+
+.piano-white:hover {
+  background: var(--ui-surface);
+}
+
+.piano-white-active {
+  background: var(--ui-note-bg);
+  outline: 2px solid var(--ui-note);
+  outline-offset: -2px;
+}
+
+.piano-black {
+  background: rgba(11, 13, 18, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+.piano-black:hover {
+  background: rgba(0, 0, 0, 0.72);
+}
+
+.piano-black-active {
+  outline: 2px solid var(--ui-note);
 }

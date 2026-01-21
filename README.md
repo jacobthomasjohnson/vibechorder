@@ -2,6 +2,18 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## Getting Started
 
+## AI Compose setup
+
+1) Create a file named `.env.local` in the project root:
+
+```bash
+OPENAI_API_KEY=your_key_here
+# Optional:
+# OPENAI_MODEL=gpt-4o-mini
+```
+
+2) Run the dev server:
+
 First, run the development server:
 
 ```bash
